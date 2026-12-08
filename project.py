@@ -2,12 +2,8 @@ from typing import List
 from sqlalchemy import create_engine, ForeignKey, String, Integer, select, func, desc
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, Session
 
-# 1. Создаем файл project.py (этот файл).
-
-# 2. Настройка подключения к базе данных SQLite с включенным логированием (echo=True)
 engine = create_engine("sqlite:///library.db", echo=True)
 
-# 3. Вывод объекта engine
 print("\n=== Объект engine ===")
 print(engine)
 print("=======================\n")
@@ -23,7 +19,6 @@ class Author(Base):
     name: Mapped[str] = mapped_column(String(100))
     birth_year: Mapped[int] = mapped_column(Integer)
     
-    # Настройка связи: один автор может иметь много книг
     books: Mapped[List["Book"]] = relationship(back_populates="author", cascade="all, delete-orphan")
 
     def __repr__(self) -> str:
@@ -43,10 +38,8 @@ class Book(Base):
     def __repr__(self) -> str:
         return f"<Book(id={self.id}, title='{self.title}', year={self.year})>"
 
-# 5. Создание таблиц в базе данных
 Base.metadata.create_all(engine)
 
-# 6. Работа с сессией
 with Session(engine) as session:
     # --- Добавление данных (3 автора и 5 книг) ---
     # Предварительно очищаем таблицы для чистоты эксперимента (необязательно, но полезно при повторном запуске)
